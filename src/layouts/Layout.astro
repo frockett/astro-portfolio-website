@@ -24,7 +24,8 @@ const showMetaDescription: boolean = !!description;
         <script
             defer
             src="https://analytics.crockettford.dev/script.js"
-            data-website-id="d2ba555a-333d-4c5e-b78b-960662cdd75a"></script>
+            data-website-id="d2ba555a-333d-4c5e-b78b-960662cdd75a"
+        ></script>
         <link
             rel="apple-touch-icon"
             sizes="180x180"
@@ -45,7 +46,15 @@ const showMetaDescription: boolean = !!description;
         <link rel="manifest" href="/site.webmanifest" />
         <Font cssVariable="--font-rethink-sans" preload />
         <Font cssVariable="--font-dm-mono" preload />
-        <meta name="generator" content={Astro.generator} />
+        <Font
+            cssVariable="--font-timeless-sans"
+            preload={[{ weight: 400, style: "normal" }]}
+        />
+        <Font
+            cssVariable="--font-timeless-grotesk"
+            preload={[{ weight: 400, style: "normal" }]}
+        />
+        <Font cssVariable="--font-timeless-serif" preload />
         <meta name="description" content={description} />
         <title>{title}</title>
         <link rel="canonical" href={canonicalUrl} />
@@ -55,9 +64,7 @@ const showMetaDescription: boolean = !!description;
             Observer.start();
         </script>
     </head>
-    <body
-        class="bg-background text-foreground flex flex-col min-h-screen max-w-full m-0 overflow-x-hidden"
-    >
+    <body class="bg-background text-foreground antialiased flex flex-col min-h-screen max-w-full m-0 overflow-x-hidden">
         <Header />
         <main class="grow">
             <slot />

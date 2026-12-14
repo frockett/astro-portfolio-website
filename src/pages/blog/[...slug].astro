@@ -4,8 +4,10 @@ import { getCollection, render } from "astro:content";
 import BlogPostLayout from "../../layouts/BlogPostLayout.astro";
 
 export async function getStaticPaths() {
-    const blogEntries = await getCollection("posts");
-    return blogEntries.map((entry) => ({
+    const posts = await getCollection("posts", ({ data }) =>
+        import.meta.env.PROD ? data.isDraft !== true : true,
+    );
+    return posts.map((entry) => ({
         params: { slug: entry.id },
         props: { entry },
     }));

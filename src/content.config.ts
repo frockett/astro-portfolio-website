@@ -9,6 +9,7 @@ const postsCollection = defineCollection({
     description: z.string(),
     seoDescription: z.string(),
     author: z.string(),
+    isDraft: z.boolean().optional().default(false),
     image: z
       .object({
         url: z.string(),

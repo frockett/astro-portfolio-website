@@ -6,7 +6,7 @@
 
 /* Light theme tokens (replicated from the former daisyUI `lightCustom` scheme). */
 @theme {
-    --color-primary: #4ea699;
+    --color-primary: #000000;
     --color-primary-content: #3a7869;
     --color-secondary: #cea2ac;
     --color-accent: #2dd881;
@@ -18,23 +18,27 @@
     --color-base-content: #1f1f1f;
 
     --color-foreground: hsl(213.75, 17.78%, 9.65%);
-    --color-background: #e8e4df;
+    --color-background: #f9f9f9;
 
     --color-cream: #ffdfbd;
     --color-wood: #460b0b;
 
-    --font-sans: var(--font-rethink-sans), mono;
-    --font-mono: var(--font-dm-mono), sans;
+    --font-sans: var(--font-timeless-sans), sans-serif;
+    --font-grotesk: var(--font-timeless-grotesk), sans-serif;
+    --font-mono: var(--font-dm-mono), monospace;
+
+    --font-serif: var(--font-timeless-serif), serif;
+    --font-serif--font-variation-settings: "STYL" 0; /* 0 = Display, 100 = Text */
 }
 
 /* Dark theme tokens (replicated from the former daisyUI `darkCustom` scheme),
    applied automatically via the user's OS preference. */
 @media (prefers-color-scheme: dark) {
     :root {
-        --color-background: hsl(213.75, 17.78%, 9.65%);
+        --color-background: #131313;
         --color-foreground: #e8e4df;
 
-        --color-primary: #b15966;
+        --color-primary: #ffffff;
         --color-primary-content: #d09aa2;
         --color-secondary: #315d53;
         --color-accent: #d22e7e;

@@ -6,40 +6,65 @@ import BlogLinkSimple from "./BlogLinkSimple.astro";
 import TopArticles from "./TopArticles.astro";
 
 import localBioPhoto from "../images/portrait-danielle-2022.jpg";
-const allPosts = await getCollection("posts");
+const allPosts = await getCollection("posts", ({ data }) =>
+    import.meta.env.PROD ? data.isDraft !== true : true,
+);
 const sortedPosts = sortPosts(allPosts).sortByDate();
+
+const jobs = [
+    {
+        company: "sunbeam",
+        title: "Researcher",
+        year: "2026",
+        link: "https://sunbeam.ai",
+    },
+    {
+        company: "Smoot",
+        title: "Founding Engineer, Researcher",
+        year: "2026",
+        link: "https://withsmoot.com",
+    },
+    {
+        company: "Dataparty",
+        title: "Software Engineer & Designer",
+        year: "2023",
+        link: "https://dataparty.dev",
+    },
+    {
+        company: "SHSID",
+        title: "Geography Team Lead",
+        year: "2019",
+        link: "https://shsid.org",
+    },
+];
 ---
 
-<section
-    class="max-w-7xl container space-y-8 xl:space-y-8 mb-12 h-full mx-auto"
->
+<section class="max-w-7xl container text-lg space-y-8 xl:space-y-8 mb-12 h-full mx-auto">
     <div class="grid grid-cols-1 pt-4 md:pt-6 pb-6 lg:gap-8">
-        <div class="space-y-8 pb-6 max-w-lg px-4 h-full tracking-tight">
+        <div class="space-y-8 pb-6 max-w-lg px-4 h-full">
             <div class="space-y-6 text-pretty">
                 <div class="w-16 h-16 rounded-full overflow-hidden">
                     <Image
                         src={localBioPhoto}
                         alt="A portrait of Crockett"
                         class="object-center"
+                        loading="eager"
                     />
                 </div>
-                <h1 class="tracking-tight font-semibold text-lg">Crockett</h1>
+                <h1 class="tracking-tight text-xl font-grotesk">
+                    Crockett Ford
+                </h1>
                 <div class="space-y-6 text-pretty">
                     <p class="font-sans">
-                        A software developer who likes to pretend he's good at
-                        design.
+                        Software developer, AI search researcher
                     </p>
-                    <p class="font-sans">
-                        Mostly writes web apps with Sveltekit, Astro, and
-                        whatever other Typescript framework is at hand.
-                    </p>
-                    <p>Enjoys writing backend APIs and services in Go.</p>
                     <p>
                         Currently obsessed with GEO/AEO data analysis, tools,
-                        and optimization at <a
-                            href="https://withsmoot.com"
-                            class="font-mono underline">Smoot</a
-                        >.
+                        and optimization at{" "}
+                        <a href="https://sunbeam.ai" class="underline">
+                            sunbeam
+                        </a>
+                        .
                     </p>
                     <p>
                         In a previous life: on-level geography team lead and
@@ -48,72 +73,40 @@ const sortedPosts = sortPosts(allPosts).sortByDate();
                     </p>
                 </div>
             </div>
-            <div
-                class="space-y-6 text-pretty border-t border-foreground/30 pt-8"
-            >
-                <h2 class="font-medium text-lg">Writing</h2>
-                <ul class="flex flex-col gap-8 mx-auto" style="">
-                    {
-                        sortedPosts
-                            .slice(0, 5)
-                            .map((post) => (
-                                <BlogLinkSimple
-                                    url={`/blog/${post.id}`}
-                                    title={post.data.title}
-                                    pubDate={post.data.pubDate}
-                                    description={post.data.description}
-                                    tags={post.data.tags}
-                                />
-                            ))
-                    }
+            <div class="space-y-6 text-pretty border-t border-foreground/30 pt-8">
+                <h2 class="text-lg">Writing</h2>
+                <ul class="flex flex-col space-y-6 mx-auto" style="">
+                    {sortedPosts.slice(0, 5).map((post) => (
+                        <BlogLinkSimple
+                            url={`/blog/${post.id}`}
+                            title={post.data.title}
+                            pubDate={post.data.pubDate}
+                            description={post.data.description}
+                            tags={post.data.tags}
+                        />
+                    ))}
                 </ul>
-                <a href="/blog" class="underline ml-auto w-fit block"
-                    >See all posts</a
-                >
+                <a href="/blog" class="underline ml-auto w-fit block">
+                    See all posts
+                </a>
             </div>
-            <div
-                class="space-y-6 text-pretty max-md:text-sm border-t border-foreground/30 pt-8"
-            >
-                <h2 class="font-medium text-lg">Work</h2>
-                <ul class="flex flex-col gap-8 mx-auto" style="">
-                    <li
-                        class="grid grid-cols-[auto_0.2fr_1fr] gap-6 items-center"
-                    >
-                        <div class="italic text-sm">2026</div>
-                        <div>
+            <div class="space-y-6 text-pretty border-t border-foreground/30 pt-8">
+                <h2 class="text-lg">Work</h2>
+                <ul class="space-y-6 mx-auto">
+                    {jobs.map((job) => (
+                        <li class="grid grid-cols-[5.5rem_1fr_auto] sm:grid-cols-[6rem_1fr_auto] gap-x-3 sm:gap-x-4 items-baseline">
                             <a
-                                class="transition text-foreground font-medium hover:underline inline"
-                                href="https://withsmoot.com">Smoot</a
+                                class="transition text-foreground underline w-fit"
+                                href={job.link}
                             >
-                        </div>
-                        <p class="ml-auto text-nowrap">
-                            Founding Engineer, Researcher
-                        </p>
-                    </li>
-                    <li
-                        class="grid grid-cols-[auto_0.2fr_1fr] gap-6 items-center"
-                    >
-                        <div class="italic text-sm">2023</div>
-                        <div>
-                            <a
-                                class="transition text-foreground font-medium hover:underline inline"
-                                href="https://dataparty.dev">Dataparty</a
-                            >
-                        </div>
-                        <p class="ml-auto">Software Engineer & Designer</p>
-                    </li>
-                    <li
-                        class="grid grid-cols-[auto_0.2fr_1fr] gap-6 items-center"
-                    >
-                        <div class="italic text-sm">2020</div>
-                        <div>
-                            <a
-                                class="transition text-foreground font-medium hover:underline inline"
-                                href="https://www.shsid.org/">SHSID</a
-                            >
-                        </div>
-                        <p class="ml-auto">Geography Team Lead</p>
-                    </li>
+                                {job.company}
+                            </a>
+                            <p class="text-foreground/80">{job.title}</p>
+                            <div class="text-[14px] text-foreground/80 tabular-nums whitespace-nowrap text-right">
+                                {job.year}
+                            </div>
+                        </li>
+                    ))}
                 </ul>
             </div>
 

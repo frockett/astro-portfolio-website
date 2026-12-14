@@ -3,20 +3,20 @@ import { getCollection } from "astro:content";
 const { title, url, description, pubDate, tags } = Astro.props;
 ---
 
-<li class="grid grid-cols-[9.5ch_1fr] gap-6 items-baseline">
-    <div class="italic text-sm">
-        {
-            pubDate.toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-            })
-        }
-    </div>
-    <div class="max-md:text-sm">
+<li class="grid grid-cols-[1fr_auto] gap-4 md:gap-6 items-baseline">
+    <div>
         <a
-            class="transition text-foreground font-medium hover:underline inline"
-            href={url}>{title}</a
+            class="transition text-foreground text-balance underline inline"
+            href={url}
         >
+            {title}
+        </a>
+    </div>
+    <div class="text-[14px] text-foreground/80 tabular-nums whitespace-nowrap text-right">
+        {pubDate.toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+        })}
     </div>
 </li>
